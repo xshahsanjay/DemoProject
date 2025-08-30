@@ -1,0 +1,16 @@
+{% extends "admin/index.html" %}
+{% block content %}
+  <div class="dashboard" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div class="card" style="border:1px solid #e5e7eb;border-radius:12px;padding:16px">
+      <h3>Finance</h3>
+      <p>Manage wallets and ledger entries</p>
+      <p><a href="{% url 'admin:finance_wallet_changelist' %}">Wallets</a>  ·  <a href="{% url 'admin:finance_ledgerentry_changelist' %}">Ledger</a></p>
+    </div>
+    <div class="card" style="border:1px solid #e5e7eb;border-radius:12px;padding:16px">
+      <h3>Orders</h3>
+      <p>Create orders and mark them paid</p>
+      <p><a href="{% url 'admin:orders_order_changelist' %}">Orders</a></p>
+    </div>
+  </div>
+  {{ block.super }}
+{% endblock %}

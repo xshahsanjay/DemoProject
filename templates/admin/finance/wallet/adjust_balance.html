@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block content %}
+  <h1>Adjust wallet balance</h1>
+  <p>This will create a credit for positive amounts or a debit for negative amounts.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for w in wallets %}
+      <input type="hidden" name="{{ action_checkbox_name }}" value="{{ w.pk }}">
+    {% endfor %}
+    <div style="margin:12px 0">
+      <label>Amount</label><br>
+      <input type="text" name="amount" required style="width:240px">
+    </div>
+    <div style="margin:12px 0">
+      <label>Reference</label><br>
+      <input type="text" name="reference" placeholder="manual adjustment" style="width:360px">
+    </div>
+    <button type="submit" class="button default" name="apply" value="1">Apply</button>
+    <a href="javascript:history.back()">Cancel</a>
+  </form>
+  <hr>
+  <p><strong>Selected wallets</strong></p>
+  <ul>
+    {% for w in wallets %}
+      <li>{{ w.owner }} current balance {{ w.balance }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
